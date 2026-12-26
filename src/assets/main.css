@@ -1,0 +1,570 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #d6d3d1;
+  --paper: #fffdf8;
+  --bg: #f4efe6;
+  --brand: #1e3a4c;
+  --brand-2: #9a3412;
+  --danger: #9f1239;
+  --ok: #166534;
+  --shadow: 0 18px 40px rgb(28 25 23 / 8%);
+  --radius: 14px;
+  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, rgb(154 52 18 / 8%), transparent 28%),
+    var(--bg);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: rgb(30 58 76 / 96%);
+  color: #fafaf9;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.brand strong {
+  font-size: 1.05rem;
+}
+
+.brand span {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 1.25rem auto 2.5rem;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.page-head p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #fafaf9;
+  border-color: rgb(250 250 249 / 28%);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--brand);
+  border-color: var(--line);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.form {
+  padding: 1.25rem;
+}
+
+.section {
+  margin-bottom: 1.4rem;
+}
+
+.section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: var(--brand);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field.span-2 {
+  grid-column: span 2;
+}
+
+.field.span-3 {
+  grid-column: span 3;
+}
+
+.field label {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.split-input {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.8fr;
+  gap: 0.4rem;
+}
+
+.time-input {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.time-input span {
+  font-weight: 700;
+}
+
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: 2px solid rgb(30 58 76 / 25%);
+  border-color: var(--brand);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-start;
+}
+
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: var(--danger);
+  border: 1px solid #fecdd3;
+}
+
+.alert ul {
+  margin: 0.3rem 0 0;
+  padding-inline-start: 1.1rem;
+}
+
+.empty {
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+}
+
+.empty p {
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.list-item h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.list-item p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.doc-wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contract-copy {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.contract-copy:not(.is-ready) > .sheet {
+  visibility: hidden;
+}
+
+.paper {
+  background: #fff;
+  color: #111;
+  padding: 2rem 2.1rem 2.4rem;
+  border: 1px solid #d4d4d4;
+  box-shadow: var(--shadow);
+  line-height: 2;
+}
+
+.sheet {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  margin-inline: auto;
+  padding: 12mm 12mm 18mm;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+.sheet.has-page-signs {
+  padding-bottom: 42mm;
+}
+
+.measure-host {
+  position: absolute;
+  left: -12000px;
+  top: 0;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measure-sheet {
+  margin: 0;
+}
+
+.doc-block,
+.final-signs,
+[data-chrome],
+[data-final-signs] {
+  display: flow-root;
+}
+
+.doc-block h2 {
+  margin: 0.4rem 0 0.12rem;
+}
+
+.doc-block p {
+  margin: 0.08rem 0;
+}
+
+.final-signs h2 {
+  margin: 0.4rem 0 0.12rem;
+}
+
+.sheet header {
+  margin-bottom: 0.45rem;
+}
+
+.sheet h1 {
+  font-size: 1.15rem;
+}
+
+.sheet h2 {
+  margin: 0.4rem 0 0.12rem;
+  font-size: 0.95rem;
+}
+
+.sheet p {
+  margin: 0.08rem 0;
+}
+
+.sheet .sign-grid {
+  margin-top: 0.6rem;
+  gap: 0.6rem;
+}
+
+.sheet .sign-box {
+  min-height: 84px;
+}
+
+.copy-badge {
+  margin: 0 0 0.4rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.continue {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sheet-foot {
+  position: absolute;
+  inset-inline: 14mm;
+  bottom: 7mm;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.sheet-signs {
+  position: absolute;
+  inset-inline: 12mm;
+  bottom: 14mm;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sheet-signs .sign-box {
+  min-height: 52px;
+  padding: 0.3rem 0.4rem;
+  font-size: 10.5px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  color: var(--ink);
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+}
+
+.paper header {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.paper header p {
+  margin: 0;
+}
+
+.paper h1 {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+}
+
+.paper h2 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.paper p {
+  margin: 0.25rem 0;
+  text-align: justify;
+}
+
+.fill {
+  font-weight: 700;
+  padding: 0 0.15rem;
+  border-bottom: 1px dotted #444;
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.sign-box {
+  min-height: 120px;
+  border: 1px solid #bbb;
+  padding: 0.7rem 0.8rem;
+}
+
+.sign-box p {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .grid,
+  .grid-3,
+  .sign-grid,
+  .list-item,
+  .page-head,
+  .app-header {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field.span-2,
+  .field.span-3 {
+    grid-column: auto;
+  }
+
+  .paper {
+    padding: 1.2rem 1.2rem 2.2rem;
+  }
+
+  .doc-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .app-header,
+  .doc-toolbar,
+  .page-head {
+    display: none !important;
+  }
+
+  .page,
+  .doc-wrap,
+  .contract-copy {
+    width: 100%;
+    margin: 0;
+    gap: 0;
+  }
+
+  .measure-host {
+    display: none !important;
+  }
+
+  .paper,
+  .sheet {
+    box-shadow: none;
+    border: 0;
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 12mm 12mm 18mm;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sheet.has-page-signs {
+    padding-bottom: 42mm;
+  }
+
+  .contract-copy:last-child .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
